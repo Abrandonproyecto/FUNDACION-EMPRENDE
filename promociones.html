@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promociones | Fundación Emprende</title>
+  <style>
+    @media ( max-width:991px){
+Body{
+Padding:30px;
+}
+Form{
+Edith:340px;
+}
+}
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fafafa;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: linear-gradient(90deg, #e65100, #ff6f00);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 22px;
+      color: white;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      position: relative;
+      padding-bottom: 5px;
+      transition: all 0.3s;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: #ffd54f;
+      transition: 0.3s;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ff6f00;
+      padding: 10px 0;
+      border-radius: 8px;
+      min-width: 180px;
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+    }
+    nav ul li ul li {
+      display: block;
+    }
+    nav ul li ul li a {
+      color: white;
+      padding: 10px 15px;
+      display: block;
+      font-weight: normal;
+      transition: background 0.3s;
+    }
+    nav ul li ul li a:hover {
+      background: #e65100;
+    }
+    nav ul li:hover ul {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+       /*  ICONOS REDES  */
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: white;
+      color: #e65100;
+      text-decoration: none;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .social-icons a:hover {
+      transform: scale(1.2);
+      background: #ffe0b2;
+    }
+    .social-icons a img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+
+
+    /* ===== PROMOCIONES ===== */
+    section {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .promo-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .promo-card {
+      background: #fff3e0;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+    .promo-card:hover {
+      transform: translateY(-8px);
+    }
+    .promo-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+    .promo-card h3 {
+      margin: 10px 0;
+      color: #e65100;
+    }
+    .promo-card p {
+      font-size: 15px;
+    }
+    .promo-price {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+      color: #2e7d32;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 18px;
+      background: #ff6f00;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #e65100;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #212121;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/2d5b6a9f3d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Fundación Emprende</h1>
+   <ul>
+      <li><a href="Pagina Principal.html">Inicio</a></li>
+      <li><a href="promociones.html">Promociones</a></li>
+      <li>
+        <a href="areas.html">Áreas</a>
+        <ul>
+          <li><a href="Maquillaje.html">Maquillaje</a></li>
+          <li><a href="uñas acrilicas.html">Uñas Acrílicas</a></li>
+          <li><a href="reposteria.html">Repostería</a></li>
+          <li><a href="tejido.html">Tejido</a></li>
+        </ul>
+      </li>
+      <li><a href="preinscripcion.html">Preinscripción</a></li>
+    </ul>
+   <!-- Redes sociales con logos circulares -->
+<div class="social-icons">
+  <a href="tel:+59171847640">
+    <img src="https://i.pinimg.com/736x/b3/ed/7f/b3ed7fca99a31bb732fc6073bac928b3.jpg" alt="Teléfono">
+  </a>
+
+  <a href="https://www.tiktok.com/@fundacionemprende1">
+    <img src="https://i.pinimg.com/736x/99/4c/18/994c184328b3e3a04be113e957318296.jpg" alt="TikTok">
+  </a>
+
+  <a href="https://www.instagram.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+  </a>
+
+  <a href="https://www.facebook.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook">
+  </a>
+
+  <a href="https://wa.me/59171847640">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+    <a href="https://goo.gl/maps/abhJkTmy3mNKwUbYA">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Google_Maps_Logo_2020.svg" alt="Google Maps">
+  </a>
+</div>
+  </nav>
+
+  <!-- PROMOCIONES -->
+  <section>
+    <h2>🎉 Promociones Especiales</h2>
+    <div class="promo-container">
+     <div class="promo-card">
+  <img src="MAQUILLAJE3.JPG" alt="Curso 1">
+  <h3>Curso de Maquillaje</h3>
+  <p>Inscríbete con un 30% de descuento este mes y obtén un kit inicial gratis.</p>
+  <a href="preinscripcion.html" class="btn">Inscribirse</a>
+</div>
+
+<div class="promo-card">
+  <img src="Reposteria1.jpeg" alt="Curso 2">
+  <h3>Curso de Repostería</h3>
+  <p>Promoción 2x1: trae a un amigo y paga solo uno.</p>
+  <a href="preinscripcion.html" class="btn">Inscribirse</a>
+</div>
+
+<div class="promo-card">
+  <img src="uñas acrilicas1.jpeg" alt="Curso 3">
+  <h3>Curso de Uñas Acrílicas</h3>
+  <p>Incluye materiales de práctica sin costo adicional.</p>
+  <a href="preinscripcion.html" class="btn">Inscribirse</a>
+</div>
+</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+  © 2025 Brandonpromoanahi@Gmail.com| Todos los derechos reservados
+  </footer>
+
+</body>
+</html>

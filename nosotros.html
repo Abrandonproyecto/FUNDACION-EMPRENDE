@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historia - Fundación Emprende</title>
+  <style>
+    @media ( max-width:991px){
+Body{
+Padding:30px;
+}
+Form{
+Edith:340px;
+}
+}
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fafafa;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: linear-gradient(90deg, #e65100, #ff6f00);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 22px;
+      color: white;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      position: relative;
+      padding-bottom: 5px;
+      transition: all 0.3s;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: #ffd54f;
+      transition: 0.3s;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ff6f00;
+      padding: 10px 0;
+      border-radius: 8px;
+      min-width: 180px;
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+    }
+    nav ul li ul li {
+      display: block;
+    }
+    nav ul li ul li a {
+      color: white;
+      padding: 10px 15px;
+      display: block;
+      font-weight: normal;
+      transition: background 0.3s;
+    }
+    nav ul li ul li a:hover {
+      background: #e65100;
+    }
+    nav ul li:hover ul {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ===== ICONOS REDES ===== */
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: white;
+      color: #e65100;
+      text-decoration: none;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .social-icons a:hover {
+      transform: scale(1.2);
+      background: #ffe0b2;
+    }
+ .social-icons a img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+    /* ===== SECCIONES PRINCIPALES ===== */
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      padding: 60px 10%;
+      flex-wrap: wrap;
+    }
+
+    .section .text {
+      flex: 1;
+      background: #fff3e0;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.1);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .section .text h2 {
+      color: #e65100;
+      margin-bottom: 15px;
+    }
+
+    .section img {
+      flex: 1;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* ===== CARRUSEL ===== */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 350px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .carousel img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .carousel img.active {
+      opacity: 1;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #212121;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+  </style>
+  <!-- Iconos de redes -->
+  <script src="https://kit.fontawesome.com/2d5b6a9f3d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Fundación Emprende</h1>
+     <ul>
+      <li><a href="Pagina Principal.html">Inicio</a></li>
+      <li><a href="promociones.html">Promociones</a></li>
+      <li>
+        <a href="areas.html">Áreas</a>
+        <ul>
+          <li><a href="Maquillaje.html">Maquillaje</a></li>
+          <li><a href="uñas acrilicas.html">Uñas Acrílicas</a></li>
+          <li><a href="reposteria.html">Repostería</a></li>
+          <li><a href="tejido.html">Tejido</a></li>
+        </ul>
+      </li>
+      <li><a href="preinscripcion.html">Preinscripción</a></li>
+    </ul>
+
+<!-- Redes sociales con logos circulares -->
+<div class="social-icons">
+  <a href="tel:+59171847640">
+    <img src="https://i.pinimg.com/736x/b3/ed/7f/b3ed7fca99a31bb732fc6073bac928b3.jpg" alt="Teléfono">
+  </a>
+
+  <a href="https://www.tiktok.com/@fundacionemprende1">
+    <img src="https://i.pinimg.com/736x/99/4c/18/994c184328b3e3a04be113e957318296.jpg" alt="TikTok">
+  </a>
+
+  <a href="https://www.instagram.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+  </a>
+
+  <a href="https://www.facebook.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook">
+  </a>
+
+  <a href="https://wa.me/59171847640">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+    <a href="https://goo.gl/maps/abhJkTmy3mNKwUbYA">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Google_Maps_Logo_2020.svg" alt="Google Maps">
+  </a>
+</div>
+  </nav>
+
+  <!-- SECCIÓN 1: Carrusel + Texto -->
+  <section class="section">
+    <div class="carousel">
+      <img src="LOGO1.jpeg" class="active" alt="Imagen 1">
+      <img src="https://picsum.photos/id/1015/800/600" alt="Imagen 2">
+      <img src="https://picsum.photos/id/1016/800/600" alt="Imagen 3">
+    </div>
+    <div class="text">
+      <h2>LA FUNDACIÓN EMPRENDE</h2>
+      <p>Se creó en base a la necesidad de las personas de luchar contra el trabajo precario y tener sus propios empleos, fomentando así el emprendimiento y la autonomía laboral.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: Imagen + Texto -->
+  <section class="section">
+    <img src="CROQUISEMPRENDE.JPG" alt="Fundación">
+    <div class="text">
+      <h2>¿QUÉ LLEVÓ A FUNDARLO?</h2>
+      <p>La creación del centro de capacitación surgió a partir de la necesidad de combatir el desempleo y brindar nuevas oportunidades de desarrollo personal y profesional a las personas. Muchas personas enfrentaban dificultades para encontrar trabajo estable o para mejorar sus ingresos, por lo que se vio la importancia de ofrecer una alternativa que les permita aprender, crecer y emprender sus propios proyectos.
+      Este centro fue fundado con el propósito de formar a hombres y mujeres en diferentes áreas técnicas y productivas, brindándoles los conocimientos y las herramientas necesarias para que puedan iniciar sus propios emprendimientos o mejorar sus habilidades laborales.
+      Además, el objetivo principal es impulsar la educación práctica y el espíritu emprendedor, fomentando la independencia económica y la superación personal. A través de sus cursos, talleres y capacitaciones, el centro busca contribuir al desarrollo de la comunidad, formando personas más preparadas, creativas y capaces de generar empleo por cuenta propia.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+   © 2025 Brandonpromoanahi@Gmail.com| Todos los derechos reservados
+  </footer>
+
+  <!-- Script Carrusel -->
+  <script>
+    let index = 0;
+    const slides = document.querySelectorAll(".carousel img");
+
+    function showNextSlide() {
+      slides[index].classList.remove("active");
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    }
+
+    setInterval(showNextSlide, 4000);
+  </script>
+
+</body>
+</html>

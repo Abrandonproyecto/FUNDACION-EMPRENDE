@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundación Emprende</title>
+  <style>
+    @media ( max-width:991px){
+Body{
+Padding:30px;
+}
+Form{
+Edith:340px;
+}
+}
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fdfdfd;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: linear-gradient(90deg, #e65100, #ff6f00);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 22px;
+      color: white;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      position: relative;
+      padding-bottom: 5px;
+      transition: all 0.3s;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: #ffd54f;
+      transition: 0.3s;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== SUBMENÚ ÁREAS ===== */
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ff6f00;
+      padding: 10px 0;
+      border-radius: 8px;
+      min-width: 180px;
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+    }
+    nav ul li ul li {
+      display: block;
+    }
+    nav ul li ul li a {
+      color: white;
+      padding: 10px 15px;
+      display: block;
+      font-weight: normal;
+      transition: background 0.3s;
+    }
+    nav ul li ul li a:hover {
+      background: #e65100;
+    }
+    nav ul li:hover ul {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ===== ICONOS REDES ===== */
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: white;
+      color: #e65100;
+      text-decoration: none;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .social-icons a:hover {
+      transform: scale(1.2);
+      background: #ffe0b2;
+    }
+
+ .social-icons a img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+    /* ===== SECCIÓN TEXTO + IMAGEN ===== */
+    .section-img-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+    .section-img-text .text-box {
+      flex: 1;
+      min-width: 300px;
+    }
+    .section-img-text h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: #e65100;
+    }
+    .section-img-text p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .section-img-text img {
+      flex: 1;
+      max-width: 500px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      opacity: 1;
+      transition: opacity 1s ease-in-out;
+    }
+    .fade-out {
+      opacity: 0;
+    }
+
+    /* ===== VIDEO ===== */
+    .video-section {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .video-section video {
+      max-width: 800px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    /* ===== CUADROS ===== */
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 18px;
+      width: 300px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      text-align: left;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+    }
+    .card h3 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #e65100;
+    }
+    .card p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+
+    /* ===== BOTÓN FINAL ===== */
+    .cta-section {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .cta-button {
+      display: inline-block;
+      padding: 18px 50px;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(90deg, #ff6f00, #e65100);
+      border-radius: 40px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+    .cta-button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(90deg, #e65100, #ff6f00);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #212121;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/2d5b6a9f3d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <h1>Fundación Emprende</h1>
+    <ul>
+      <li><a href="Pagina Principal.html">Inicio</a></li>
+      <li><a href="promociones.html">Promociones</a></li>
+      <li>
+        <a href="areas.html">Áreas</a>
+        <ul>
+          <li><a href="Maquillaje.html">Maquillaje</a></li>
+          <li><a href="uñas acrilicas.html">Uñas Acrílicas</a></li>
+          <li><a href="reposteria.html">Repostería</a></li>
+          <li><a href="tejido.html">Tejido</a></li>
+        </ul>
+      </li>
+      <li><a href="preinscripcion.html">Preinscripción</a></li>
+    </ul>
+ <!-- Redes sociales con logos circulares -->
+<div class="social-icons">
+  <a href="tel:+59171847640">
+    <img src="https://i.pinimg.com/736x/b3/ed/7f/b3ed7fca99a31bb732fc6073bac928b3.jpg" alt="Teléfono">
+  </a>
+
+  <a href="https://www.tiktok.com/@fundacionemprende1">
+    <img src="https://i.pinimg.com/736x/99/4c/18/994c184328b3e3a04be113e957318296.jpg" alt="TikTok">
+  </a>
+
+  <a href="https://www.instagram.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+  </a>
+
+  <a href="https://www.facebook.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook">
+  </a>
+
+  <a href="https://wa.me/59171847640">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+    <a href="https://goo.gl/maps/abhJkTmy3mNKwUbYA">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Google_Maps_Logo_2020.svg" alt="Google Maps">
+  </a>
+</div>
+  </nav>
+  </nav>
+    <!-- CUADROS -->
+  <section class="cards">
+    <div class="card">
+      <h3>EN EL CURSO APRENDERAS:</h3>
+<p>✨ TIRAMISÚ </p>
+<p>✨ STRUDEL DE MANZANA </p>
+<p>✨  QUICHEN LORRAINE </p>
+<p>Y MUCHO MÁS !!!!!!!</p>
+    </div>
+    <div class="card">
+      <h3>✨ Te ofrecemos:</h3>
+      <p>En los siguientes horarios:</p>
+<p>Sábado y Domingo de </p>
+<p>9: 30  a 12:30 pm.  </p>
+    </div>
+  </section>
+
+  <!-- BOTÓN -->
+  <section class="cta-section">
+   <a href="preinscripcion.html" class="cta-button">📌 Inscríbete ya</a>
+  </section>
+
+  <!-- SECCIÓN TEXTO + IMAGEN -->
+  <section class="section-img-text">
+    <div class="text-box">
+      <h2>Descubre el Arte de la Reposteria </h2>
+      <p>Aprende técnicas modernas y creativas que potenciarán tu estilo. Con nosotros podrás formarte de manera profesional, en un entorno dinámico y lleno de inspiración.</p>
+    </div>
+    <img src="Reposteria1.jpeg" alt="Maquillaje" id="fadeImage">
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video-section">
+    <video controls>
+      <source src="videoreposteria.mp4" type="video/mp4">
+    </video>
+  </section>
+
+ 
+
+  <!-- FOOTER -->
+  <footer>
+   © 2025 Brandonpromoanahi@Gmail.com| Todos los derechos reservados
+  </footer>
+
+  <!-- SCRIPT efecto desvanecer -->
+  <script>
+    const fadeImage = document.getElementById("fadeImage");
+    window.addEventListener("scroll", () => {
+      const rect = fadeImage.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        fadeImage.classList.add("fade-out");
+      }
+    });
+  </script>
+</body>
+</html>

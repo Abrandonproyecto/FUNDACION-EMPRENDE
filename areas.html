@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Áreas - Fundación Emprende</title>
+  <style>
+    @media ( max-width:991px){
+Body{
+Padding:30px;
+}
+Form{
+Edith:340px;
+}
+}
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fafafa;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: linear-gradient(90deg, #e65100, #ff6f00);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 22px;
+      color: white;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      position: relative;
+      padding-bottom: 5px;
+      transition: all 0.3s;
+    }
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: #ffd54f;
+      transition: 0.3s;
+    }
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== SUBMENÚ ÁREAS ===== */
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ff6f00;
+      padding: 10px 0;
+      border-radius: 8px;
+      min-width: 180px;
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+    }
+    nav ul li ul li {
+      display: block;
+    }
+    nav ul li ul li a {
+      color: white;
+      padding: 10px 15px;
+      display: block;
+      font-weight: normal;
+      transition: background 0.3s;
+    }
+    nav ul li ul li a:hover {
+      background: #e65100;
+    }
+    nav ul li:hover ul {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ===== ICONOS REDES ===== */
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: white;
+      color: #e65100;
+      text-decoration: none;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .social-icons a:hover {
+      transform: scale(1.2);
+      background: #ffe0b2;
+    }
+ .social-icons a img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+    /* ===== SECCIÓN IMAGEN + TEXTO ===== */
+    .imagen-texto {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 60px 20px;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+    .imagen-texto .imagen-lado {
+      flex: 1;
+    }
+    .imagen-texto .imagen-lado img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+      opacity: 0.9;
+    }
+    .imagen-texto .texto-lado {
+      flex: 1;
+      padding: 20px;
+      background: linear-gradient(to right, rgba(255,111,0,0.8), rgba(255,167,38,0.9));
+      color: white;
+      border-radius: 12px;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+    }
+    .imagen-texto .texto-lado h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+    .imagen-texto .texto-lado p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+/* ===== CUADROS ===== */
+.cuadros-seccion {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 50px 20px;
+  background: #fff3e0;
+  justify-items: center;
+}
+
+.cuadro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: white;
+  padding: 25px 20px;
+  border-radius: 15px;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  width: 100%;
+  max-width: 300px;
+  text-decoration: none; /* quitar subrayado de link */
+  color: inherit; /* mantener colores del texto */
+}
+.cuadro:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+}
+.cuadro img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 15px; /* bordes redondeados */
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.cuadro h3 {
+  color: #e65100;
+  margin-bottom: 10px;
+}
+.cuadro p {
+  font-size: 14px;
+  color: #444;
+}
+
+/* Último cuadro centrado */
+.cuadro-medio {
+  grid-column: span 3;
+  justify-self: center;
+}
+    /* ===== FOOTER ===== */
+    footer {
+      background: #212121;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+/* Botón dentro de cada área */
+.cuadro .boton-inscribirse {
+  margin-top: 15px;
+}
+
+.cuadro .boton-inscribirse a {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff6f00, #e65100);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+}
+
+.cuadro .boton-inscribirse a:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #e65100, #ff6f00);
+}
+  </style>
+  <!-- Iconos de redes -->
+  <script src="https://kit.fontawesome.com/2d5b6a9f3d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Menú -->
+  <nav>
+    <h1>Fundación Emprende</h1>
+    <ul>
+      <li><a href="Pagina Principal.html">Inicio</a></li>
+      <li><a href="promociones.html">Promociones</a></li>
+      <li>
+        <a href="areas.html">Áreas</a>
+        <ul>
+          <li><a href="Maquillaje.html">Maquillaje</a></li>
+          <li><a href="uñas acrilicas.html">Uñas Acrílicas</a></li>
+          <li><a href="reposteria.html">Repostería</a></li>
+          <li><a href="tejido.html">Tejido</a></li>
+        </ul>
+      </li>
+      <li><a href="preinscripcion.html">Preinscripción</a></li>
+
+    </ul>
+<!-- Redes sociales con logos circulares -->
+<div class="social-icons">
+  <a href="tel:+59171847640">
+    <img src="https://i.pinimg.com/736x/b3/ed/7f/b3ed7fca99a31bb732fc6073bac928b3.jpg" alt="Teléfono">
+  </a>
+
+  <a href="https://www.tiktok.com/@fundacionemprende1">
+    <img src="https://i.pinimg.com/736x/99/4c/18/994c184328b3e3a04be113e957318296.jpg" alt="TikTok">
+  </a>
+
+  <a href="https://www.instagram.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+  </a>
+
+  <a href="https://www.facebook.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook">
+  </a>
+
+  <a href="https://wa.me/59171847640">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+    <a href="https://goo.gl/maps/abhJkTmy3mNKwUbYA">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Google_Maps_Logo_2020.svg" alt="Google Maps">
+  </a>
+</div>
+  </nav>
+
+<!-- Sección Cuadros -->
+<section class="cuadros-seccion">
+  <div class="cuadro" onclick="location.href='Maquillaje.html'" style="cursor:pointer;">
+    <img src="MAQUILLAJE3.jpg" alt="Capacitación">
+    <h3>Maquillaje</h3>
+    <p>Potenciamos tus habilidades con formación práctica y profesional.</p>
+    <div class="boton-inscribirse">
+      <a href="preinscripcion.html">Inscríbete ya</a>
+    </div>
+  </div>
+
+  <div class="cuadro" onclick="location.href='uñas acrilicas.html'" style="cursor:pointer;">
+    <img src="UÑASACRILICAS2.JPG" alt="Innovación">
+    <h3>Uñas Acrílicas</h3>
+    <p>Impulsamos ideas creativas que transforman proyectos en realidad.</p>
+    <div class="boton-inscribirse">
+      <a href="preinscripcion.html?area=unas">Inscríbete ya</a>
+    </div>
+  </div>
+
+  <div class="cuadro" onclick="location.href='reposteria.html'" style="cursor:pointer;">
+    <img src="REPOSTERIA2.JPG" alt="Formación">
+    <h3>Repostería</h3>
+    <p>Brindamos herramientas educativas para crecer en tu carrera.</p>
+    <div class="boton-inscribirse">
+      <a href="preinscripcion.html?area=reposteria">Inscríbete ya</a>
+    </div>
+  </div>
+
+  <div class="cuadro cuadro-medio" onclick="location.href='tejido.html'" style="cursor:pointer;">
+    <img src="TEJIDO1.JPG" alt="Emprendimiento">
+    <h3>Tejido</h3>
+    <p>Apoyamos la creación de proyectos con impacto y sostenibilidad.</p>
+    <div class="boton-inscribirse">
+      <a href="preinscripcion.html?area=tejido">Inscríbete ya</a>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Imagen + Texto -->
+<section class="imagen-texto">
+  <div class="imagen-lado">
+    <img src="LOGO1.JPEG" alt="Imagen área">
+  </div>
+  <div class="texto-lado">
+    <h2>Nuestras Áreas</h2>
+    <p>
+      Cada una de nuestras áreas está diseñada para potenciar el talento, impulsar el emprendimiento y transformar ideas en proyectos de impacto.
+    </p>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+  © 2025 Brandonpromoanahi@Gmail.com| Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
